@@ -9,6 +9,7 @@ Usage:
 
 import sys
 import bpy
+import addon_utils
 import argparse
 
 
@@ -28,11 +29,13 @@ def main():
     args = parser.parse_args(argv)
 
     # Install the fresh addon from the zip path
-    bpy.ops.preferences.addon_install(filepath=args.addon_zip_path, enable_on_install=True)
+    bpy.ops.preferences.addon_install(filepath=args.addon_zip_path, overwrite=True)
+    addon_utils.modules_refresh()
+    bpy.ops.preferences.addon_enable(module=args.addon_name)
 
-    # Configure the addon with the tl_coupling path
+    # Configure the addon with the coupling path
     prefs = bpy.context.preferences.addons[args.addon_name].preferences
-    prefs.folder = args.coupling_path
+    prefs.Folder = args.coupling_path
     bpy.ops.wm.save_userpref()
     print(f"{args.addon_name} Successfully Reloaded")
 

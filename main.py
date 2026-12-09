@@ -155,8 +155,8 @@ class Adapt:
                     image = bpy.data.images.load(path)
                     image.pack()
 
-                    # Offset by 1 because the terrain is Socket_0
-                    geoMod[f"Socket_{i + 2}"] = image
+                    # Offset by 2: terrain input is Socket_0, geometry output is Socket_1
+                    getattr(geoMod.properties.inputs, f"Socket_{i + 2}").value = image
                     os.remove(path)
                     break
         terrain.update_tag()  # Recalculating the geoNode modifier
@@ -357,7 +357,7 @@ class TL_OT_ClearTrees(bpy.types.Operator):
             geoMod = terrain.modifiers.get("tree_mod")
             if geoMod:
                 for i in range(len(trees)):
-                    geoMod[f"Socket_{i + 2}"] = None
+                    getattr(geoMod.properties.inputs, f"Socket_{i + 2}").value = None
                 terrain.update_tag()  # Refreshing the modifier
                 return {"FINISHED"}
         
